@@ -129,7 +129,7 @@ mkdir “%HOMEPATH%\AppData\Roaming\ZcashParams”
 
 Download following files and move them into the newly created directory i.e. MCL.
 
-- [sprout-proving.key](https://z.cash/downloads/sprout-proving.key)
+- [sprout-proving.key](https://komodoplatform.com/downloads/sprout-proving.key)
 
 - [sprout-verifying.key](https://z.cash/downloads/sprout-verifying.key)
 
@@ -138,6 +138,9 @@ Download following files and move them into the newly created directory i.e. MCL
 - [sapling-output.params](https://z.cash/downloads/sapling-output.params)
 
 - [sprout-groth16.params](https://z.cash/downloads/sprout-groth16.params)
+
+
+
 
 #### Start and Run the Marmara Chain
 
