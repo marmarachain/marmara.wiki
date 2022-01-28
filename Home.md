@@ -1,7 +1,6 @@
 Welcome to the marmara wiki!
 
 ## Table of Contents
-* [Introduction](Introduction)
 * Installing Marmara
   * [Building Marmara from Source](Build-Marmara-from-Source)
   * [Installing Marmara from Precompiled Binaries](Install-Marmara-from-Precompiled-Binaries)
