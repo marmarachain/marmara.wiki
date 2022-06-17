@@ -83,7 +83,7 @@ sudo ufw allow out 33824
 Issue the following command in a terminal to install the command line tools:
 
 ```
-xcode-select –install
+xcode-select –-install
 ```
 
 Download the .zip file from Releases page under Assets [here](https://github.com/marmarachain/marmara/releases/) to your macOS machine and extract the files. Change directory to the location of komodod & komodo-cli on the terminal. 
