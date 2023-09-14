@@ -37,6 +37,8 @@ sudo apt-get upgrade -y
 
 #### Install the dependency packages
 
+Note: For Ubuntu 20.04, please change the python-zmq library to python3-zmq below.
+
 ```	
 sudo apt-get install build-essential pkg-config libc6-dev m4 g++-multilib autoconf libtool ncurses-dev unzip git python python-zmq zlib1g-dev wget curl bsdmainutils automake cmake clang ntp ntpdate nano -y
 ```
@@ -166,10 +168,12 @@ Rather, the software must be compiled on a Linux machine (Ubuntu recommended), a
 
 #### Install the dependency packages
 
+Note: For Ubuntu 20.04, please change the python-zmq library to python3-zmq below.
+
 ```
 sudo apt-get install build-essential pkg-config libc6-dev m4 g++-multilib autoconf libtool ncurses-dev unzip git python python-zmq zlib1g-dev wget libcurl4-gnutls-dev bsdmainutils automake curl libsodium-dev cmake mingw-w64
 ```
-
+Note: For Ubuntu 20.04, please change the python-zmq library to python3-zmq below.
 #### Install Rust
 
 ```
