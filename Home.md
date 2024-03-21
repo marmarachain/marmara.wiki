@@ -8,3 +8,7 @@ Welcome to the marmara wiki!
 * [How to make Marmara Credit Loops?](How-to-make-Marmara-Credit-Loops?)
 * [License](License-Details)
 * [Important Notice](Important-Notice-to-Users)
+* Turkish Guidelines
+ * [Marmara Kredi Dögüleri](Marmara-Kredi-Döngüleri)
+ * [Marmara Kurulum Kılavuzu](Marmara-Kurulum-Kılavuzu)
+ * [Marmara Kullanım Kılavuzu](Marmara-Kullanım-Kılavuzu)
