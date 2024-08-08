@@ -1,11 +1,11 @@
-The basic Komodo software package includes two applications.
+The basic marmara software package includes two applications.
 
-#### komodod
+#### marmarad
 
-The komodod software application is the Smart Chain daemon that powers all Komodo blockchains.
-#### komodo-cli
+The marmarad software application is the Smart Chain daemon that powers the Marmara blockchain.
+#### marmara-cli
 
-The komodo-cli software application allows a developer to execute API calls to komodod via the command line.
+The marmara-cli software application allows a developer to execute API calls to marmarad via the command line.
 
 #### Both are Installed Automatically
 
@@ -234,7 +234,7 @@ cd marmara
 ./zcutil/build-win.sh -j$(nproc)
 ```
 
-Once this step is completed, you will find ```komodod.exe``` & ```komodo-cli.exe``` files inside the src directory. 
+Once this step is completed, you will find ```marmarad.exe``` & ```marmara-cli.exe``` files inside the src directory. 
 
 Copy and move these files to the Windows machine. Continue from [here](https://github.com/marmarachain/marmara/wiki/Install-Marmara-from-Precompiled-Binaries#windows)  
 
