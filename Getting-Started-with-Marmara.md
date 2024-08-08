@@ -1,24 +1,24 @@
 ## How to get started with Marmara?
 
-The basic Komodo software package includes two applications.
+The basic Marmara software package includes two applications.
 
-#### komodod
+#### marmarad
 
-The komodod software application is the Smart Chain daemon that powers all Komodo blockchains.
-#### komodo-cli
+The marmarad software application is the Smart Chain daemon that powers the Marmara blockchains.
+#### marmara-cli
 
-The komodo-cli software application allows a developer to execute API calls to komodod via the command line.
+The marmara-cli software application allows a developer to execute API calls to marmarad via the command line.
 
 ## MacOS
 
-Find the directory where ```komodod``` and ```komodo-cli``` are located. Open the command prompt and change to that directory. 
+Find the directory where ```marmarad``` and ```marmara-cli``` are located. Open the command prompt and change to that directory. 
 
-### Using komodo-cli and getinfo
+### Using marmara-cli and getinfo
 
 To see general information about MCL Smart chain, execute the ```getinfo``` command below:
 
 ```
-./komodo-cli -ac_name=MCL getinfo
+./marmara-cli getinfo
 ```
 
 When the returned properties of ```blocks``` and ```longestchain``` are equal to each other, the daemon is finished syncing with the network.
@@ -28,32 +28,32 @@ One can interact with the MARMARA blockchain in MacOS by issuing the MARMARA com
 
 ## Windows
 
-Find the directory where ```komodod.exe``` and ```komodo-cli.exe``` are located. Open the command prompt and change to that directory. 
+Find the directory where ```marmarad.exe``` and ```marmara-cli.exe``` are located. Open the command prompt and change to that directory. 
 
 For instance, given that the respective files are located in Desktop under MCL folder; the command should be like below:
 ```
 cd Desktop\MCL\
 ```
 
-### Using komodo-cli and getinfo
+### Using marmara-cli and getinfo
 
 An example is given for ```getinfo``` command below:
 
 ```
-komodo-cli -ac_name=MCL getinfo
+marmara-cli getinfo
 ```
 
 ## Linux
 
-If you have downloaded and build MCL from source then you can run the commands under ```cd komodo/src``` directory. According to your configuration, ```komodod``` and ```komodo-cli```  may be under different directories. Hence, find where they are and change directory accordingly.
+If you have downloaded and build MCL from source then you can run the commands under ```cd komodo/src``` directory. According to your configuration, ```marmarad``` and ```marmara-cli```  may be under different directories. Hence, find where they are and change directory accordingly.
 
 Launch the Marmara Chain with the following parameters:
 ```
-./komodod -ac_name=MCL -ac_supply=2000000 -ac_cc=2 -addnode=5.189.149.242 -addnode=161.97.146.150 -addnode=149.202.158.145 -addressindex=1 -spentindex=1 -ac_marmara=1 -ac_staked=75 -ac_reward=3000000000 &
+./marmarad &
 ```
 Wait until it connects and synchronizes. You may check if the node synchronized to the chain by executing the following: 
 ```
-./komodo-cli -ac_name=MCL getinfo
+./marmara-cli getinfo
 ```
 
 ## _Indexing (Optional step for fastening up the process of downloading all the blocks)_**
