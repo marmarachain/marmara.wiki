@@ -5,17 +5,17 @@
 ## Linux İşletim Sistemi
 ## Başlangıç
 
-Marmara Kredi Döngüleri yazılımı kaynağından indirilip yüklendiyse bu durumda komutlar ```cd komodo/src``` klasöründen çalıştırılmalıdır. Kurulum konfigürasyonuna göre ```komodod``` ve ```komodo-cli``` klasörleri farklı dizilimde yer alabilir, bu sebeple bu klasörler bulunup dizin buna göre değiştirilmelidir.
+Marmara Kredi Döngüleri yazılımı kaynağından indirilip yüklendiyse bu durumda komutlar ```cd komodo/src``` klasöründen çalıştırılmalıdır. Kurulum konfigürasyonuna göre ```marmarad``` ve ```marmara-cli``` klasörleri farklı dizilimde yer alabilir, bu sebeple bu klasörler bulunup dizin buna göre değiştirilmelidir.
 
 Marmara zincirini asağıdaki parametrelerle başlatınız:
 
 ```
-./komodod -ac_name=MCL -ac_supply=2000000 -ac_cc=2 -addnode=5.189.149.242 -addnode=161.97.146.150 -addnode=149.202.158.145 -addressindex=1 -spentindex=1 -ac_marmara=1 -ac_staked=75 -ac_reward=3000000000 &
+./marmarad &
 ```
 Bağlanıp senkronize olana kadar bekleyiniz. Aşağıdaki komutu kullanarak düğümünüzün zincire bağlanıp bağlanmadığını kontrol edebilirsiniz:
 
 ```
-./komodo-cli -ac_name=MCL getinfo
+./marmara-cli getinfo
 ```
 
 **_İndeksleme: Blokları Çekme_**
@@ -24,7 +24,7 @@ Yeni başlayanlar için bütün blokların çekilmesi düğüme çekilmesi ve zi
 
 Bunun için öncelikle aşağıdaki komut ile Marmara Zinciri durdurulur:
 ```	
-./komodo-cli -ac_name=MCL stop
+./marmara-cli stop
 ```
 Komut satırından bootstrap yazılımını indirmek için aşağıdaki komut kullanılabilir:
 ```
@@ -37,7 +37,7 @@ tar -xvf MCL-bootstrap.tar.gz -C .komodo/MCL
 ```
 Aşağıdaki komut ile Marmara Zinciri tekrardan başlatılır:
 ```
-./komodod -ac_name=MCL -ac_supply=2000000 -ac_cc=2 -addnode=5.189.149.242 -addnode=161.97.146.150 -addnode=149.202.158.145 -addressindex=1 -spentindex=1 -ac_marmara=1 -ac_staked=75 -ac_reward=3000000000 &
+./marmarad &
 ```
 
 ## Pubkey Oluşturma ve Marmara Zincirini Pubkey ile Başlatma
@@ -47,7 +47,7 @@ Madencilik ile veya staking ile kazanılan koinlerin bir hesaba gitmesi için pu
 
 Pubkey oluşturmak için Marmara Zinciri önceden yukarıda verilen komut ile başlatılır ve aşağıdaki [getnewaddress](https://developers.komodoplatform.com/basic-docs/smart-chains/smart-chain-api/wallet.html#getnewaddress) API komutu ile yeni adres oluşturulur:
 ```	
-./komodo-cli -ac_name=MCL getnewaddress
+./marmara-cli getnewaddress
 ```
 Bu komut aşağıdaki örnekte olduğu gibi bir adres döndürmektedir:
 ```	
@@ -55,7 +55,7 @@ DO_NOT_USE_THIS_ADDRESSgg5jonaes1J5L786
 ```
 Sonrasında aşağıdaki [validateaddress](https://developers.komodoplatform.com/basic-docs/smart-chains/smart-chain-api/util.html#validateaddress) komutu çalıştırılır:
 ```	
-./komodo-cli -ac_name=MCL validateaddress DO_NOT_USE_THIS_ADDRESSgg5jonaes1J5L786
+./marmara-cli validateaddress DO_NOT_USE_THIS_ADDRESSgg5jonaes1J5L786
 ```
 Yukarıdaki komut sonucunda birden fazla nesnenin barındırıldığı JSON nesne döndürecek olup, pubkey bunlardan birisidir:
 ```	
@@ -66,11 +66,11 @@ Komut sonucunda döndürülen kullanıcının MCL pubkey'idir ve sonrasında zin
 
 Bunun için öncelikle zincir aşağıdaki komut ile durdurulur:
 ```	
-./komodo-cli -ac_name=MCL stop
+./marmara-cli stop
 ```
 Sonrasında başlatma parametrelerinin sonuna aşağıdaki örnekte gösterildiği üzere kullanıcının MCL pubkey'i eklenerek Marmara blokzinciri tekrardan başlatılır:
 ```	
-./komodod -ac_name=MCL -ac_supply=2000000 -ac_cc=2 -addnode=5.189.149.242 -addnode=161.97.146.150 -addnode=149.202.158.145 -addressindex=1 -spentindex=1 -ac_marmara=1 -ac_staked=75 -ac_reward=3000000000 -gen -genproclimit=1 -pubkey=DO_NOT_USE_THIS_ADDRESS019n79b0921a1be6d3ca6f9e8a050mar17eb845fe46b9d756 &
+./marmarad pubkey=DO_NOT_USE_THIS_ADDRESS019n79b0921a1be6d3ca6f9e8a050mar17eb845fe46b9d756 &
 ```
 > Yukarıdaki komut içerisinde yer alan ```-genproclimit``` madencilikte kullanılacak olan thread sayısını belirlemektedir.
 
@@ -87,7 +87,7 @@ Sonrasında başlatma parametrelerinin sonuna aşağıdaki örnekte gösterildi�
 Örnek olması amacıyla bu metodun kullanımı aşağıdaki komutta gösterilemektedir.
 
 ```
-./komodo-cli -ac_name=MCL dumpprivkey "PWqwYaWNEVT7V9SdfFHARWnoB7vcpSfdvs"
+./marmara-cli dumpprivkey "PWqwYaWNEVT7V9SdfFHARWnoB7vcpSfdvs"
 ```
 Komut örnekle aşağıdaki örnek private adresi döndürmektedir: 
 ```
@@ -100,7 +100,7 @@ DONOTUSETHISxxxxxxxxxxxxxxxxx7KkCmRnnSg7iXvRUqhYoxC9Y
 
 Komutun en basit hali aşağıda örnekle verilmektedir:
 ```
-./komodo-cli -ac_name=MCL importprivkey "DONOTUSETHISxxxxxxxxxxxxxxxxx7KkCmRnnSg7iXvRUqhYoxC9Y"
+./marmara-cli importprivkey "DONOTUSETHISxxxxxxxxxxxxxxxxx7KkCmRnnSg7iXvRUqhYoxC9Y"
 ```
 Bahsi geçen komut örnek olarak aşağıdaki cüzdan adresini döndürmektedir:
 ```
@@ -108,12 +108,12 @@ R9z796AehK5b6NCPeVkGUHSpJnawerf8oP
 ```
 Yukarıda döndürülen cüzdan adresini aşağıda verilen ```validateaddress``` ile doğrulayarak MCL pubkey adresine erişim sağlanabilir:
 ```
-./komodo-cli -ac_name=MCL validateaddress R9z796AehK5b6NCPeVkGUHSpJnawerf8oP
+./marmara-cli validateaddress R9z796AehK5b6NCPeVkGUHSpJnawerf8oP
 ``` 
 Bu yöntem ile alınan MCL pubkey adresi ile Marmara blokzinciri başlatılabilir.
 
 ## Marmara Chain üzerinde Kendi Anahtar Kelimelerinizle Cüzdan Oluşturma
-Marmara zincirinde `./komodo-cli -ac_name=MCL getnewaddress` dedikten sonra cüzdan numarasını `./komodo-cli -ac_name=MCL validateaddress "RcuzdanNo"` ifadesiyle çağırdığınızda bunun sonucunda bir Privkey verilecektir.
+Marmara zincirinde `./marmara-cli getnewaddress` dedikten sonra cüzdan numarasını `./marmara-cli validateaddress "RcuzdanNo"` ifadesiyle çağırdığınızda bunun sonucunda bir Privkey verilecektir.
 
 Verilen `Privkey` karmaşık olduğundan kullanıcı tarafından unutulma riski taşır. Buna karşın, kendi verdiğiniz anahtar kelimelerden unutmayacağınız bir Privkey üretmek mümkündür.
 
@@ -121,7 +121,7 @@ Bunun için öncelikle kendinize bir anahtar kelime seti oluşturun. Anahtar kel
 
 Aşağıdaki komutu kullanabilirsiniz:
 ```
-./komodo-cli -ac_name=MCL convertpassphrase "kendi sectiginiz kelimelerden olusan bir anahtar cumle yapabilirsiniz ve kendi privkeyinizi uretebilirsiniz" 
+./marmara-cli convertpassphrase "kendi sectiginiz kelimelerden olusan bir anahtar cumle yapabilirsiniz ve kendi privkeyinizi uretebilirsiniz" 
 ``` 
 Komut tarafından aşağıdaki sonuç dondürülür:
 ```
@@ -136,7 +136,7 @@ Komut tarafından aşağıdaki sonuç dondürülür:
 Daha sonrasında `importprivkey` metodu kullanılarak yukarıda döndürülen private adresin cüzdan adresine eklenmesi sağlanmalıdır:
 
 ```
-./komodo-cli -ac_name=MCL importprivkey "UwFrdzVQ7iaLpzsyb2JWmPTV2JZAapkXFyDWtMEB8a6fv1nnoFmk"
+./marmara-cli importprivkey "UwFrdzVQ7iaLpzsyb2JWmPTV2JZAapkXFyDWtMEB8a6fv1nnoFmk"
 ```
 
 Bu durumda privkey'i hatırlamak yerine artık kendi anahtar kelimelerinizi kullanarak istenilen zaman privkeyi üretebilirsiniz.
@@ -147,7 +147,7 @@ Bu durumda privkey'i hatırlamak yerine artık kendi anahtar kelimelerinizi kull
 Aşağıdaki komut ile makinenizda kurulu olan Marmara zincirinin çalışma modu kontrol edilebilmektedir:
 
 ```	 
-./komodo-cli -ac_name=MCL getgenerate
+./marmara-cli getgenerate
 ```
 Yukarıdaki komut çalıştırıldığında, aşağıdaki örnekteki gibi JSON tipinde nesne döndürülür:
 ```	
@@ -164,11 +164,11 @@ Yukarıdaki çıktıdan görüldüğü üzere, ilgili nod madencilik modunda ça
 >
 İlgili nodun modunu **staking** olarak aktif etmek için aşağıdaki komut kullanılmaktadır:
 ```	   
- ./komodo-cli -ac_name=MCL setgenerate true 0
+ ./marmara-cli setgenerate true 0
 ```
 Nodun çalışma modunu tekrardan kontrol etmek için aşağıdaki komut komut satırına yazıldığında:
 ```
- ./komodo-cli -ac_name=MCL getgenerate
+ ./marmara-cli getgenerate
 ```
 **Staking** modunun aktif olduğu aşağıdaki döndürülen sonuç ile gözlemlenir:
 ```
@@ -184,7 +184,7 @@ Nodun çalışma modunu tekrardan kontrol etmek için aşağıdaki komut komut s
 Aşağıdaki komut ile **normal koinlerinizden (NormalCoin)** dilediğiniz bir adrese direk olarak ödeme yapabilirsiniz. Ödeme miktarı en yakın 0.00000001 sayısına yuvarlanmaktadır. Buna ek olarak bu yöntem ile gönderim yapıldığında hesabınızdan gönderim ücreti kesimi yapılır.
 
 ```
-./komodo-cli -ac_name=MCL sendtoaddress "MCL_address" amount
+./marmara-cli sendtoaddress "MCL_address" amount
 ```
 > **Önemli Not:** Bu komut kullanıcı tarafından belirtilen adrese direk olarak ödeme yapılmasını sağlamakta olup, bu ödeme sonrasında geri çekilemez.
 
@@ -194,7 +194,7 @@ Aşağıda yer alan komutlar zincire bağlanan cüzdanınınız ve zincirle ilgi
 
 - ```getinfo``` 
 ```
-./komodo-cli -ac_name=MCL getinfo
+./marmara-cli getinfo
 ```
 
 ```getinfo``` komutu Marmara Zinciri ile ilgili önemli bilgileri göstermektedir. Döndürülen parametrelerden ```"version"``` MARMARA'nın versiyonunu, ```synced``` zincire bağlanan makinenin senkronizasyon durumunu (Senkronizasyonun sağlandığı bilgisi "blocks" ve "longestchain" parametrelerinin değerlerinin eşit olmasından anlaşılmaktadır), ```"difficulty"``` ile zincirin zorluk değeri, ```"connections"``` parametresi ile zincire bağlı olan makinenize en yakın zincirdeki diğer nodların sayısını, ```"pubkey":``` ile zincire bağlı olan pubkey gösterilmektedir.
