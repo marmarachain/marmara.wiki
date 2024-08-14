@@ -3,6 +3,7 @@
 # Marmara v.1.0.1 Kurulum
 
 Marmara Kredi Döngüleri Zeki kontrak blokzincirini kurmanın iki yolu bulunmaktadır.
+
 ## Önderlenmiş Marmara Kredi Döngüleri Blokzincirinin Kurulumu
 
 Marmara Kredi Döngüleri blokzincirinin önceden derlenmiş halini indirip, zip halinde olan dosyayı açıp kurulumu hızlıca tamamlayabilirisiniz.
@@ -69,6 +70,7 @@ Aşağıda yer alan dosyaları ilgili linklerden inidirip, ```MCL``` isminde ön
 ## Marmara Kredi Döngüleri Blokzincirinin Kaynak Kodundan Kurulumu
 
 Marmara Kredi Döngüleri blokzinciri kaynak kodundan kurulabilir. Bu zorunlu bir işlem değildir (önceden derlenmiş hali de kullanılabilir), ancak kaynaktan derleme yöntemi kişinin en son yapılan yazılım yamalarına ve yükseltmelerine anında güncelleme yapmasına izin vermesi nedeniyle en iyi bir uygulama olarak kabul edilmektedir.
+
 ### Linux İşletim Sistemi
 
 #### Kurulum için Gereksinimler
@@ -83,6 +85,7 @@ Marmara Kredi Döngüleri blokzinciri kaynak kodundan kurulabilir. Bu zorunlu bi
     Minimum 4GB Boş RAM (Önerilen 8 GB RAM'dir)
 
 #### Başlangıç
+
 Sistemin güncel olduğundan emin olunur:
 ```	
 sudo apt-get update
@@ -106,6 +109,7 @@ git clone https://github.com/marmarachain/marmara marmara --branch master --sing
 >8 GB RAM veya üstüne sahipseniz aşağıdaki adımları atlayarak **__Zcash Parametrelerinin Çekilmesi__** adımına geçiniz.
 
 #### Swap(Takas) Alanının 4 GB şeklinde ayarlanması
+
 Swap (Takas) Alanı, işletim sistemi tarafından sabit diskinizde ayrılmış olan bir bölümdür.
 İşlenecek veriler ön belleğe (RAM) sığmadığı zaman bu bölüm “RAM”  gibi kullanılır ve böylelikle veri akışının ve proseslerinin devam etmesi sağlanır.  
 Eğer kullanılan sistemde 4 GB'lik RAM mevcutsa, RAM boyutunun tamamen dolup, cevap verememesi durumuna karşılık bu alanın ayarlanması tavsiye edilir.
