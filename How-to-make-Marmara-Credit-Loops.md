@@ -30,14 +30,14 @@ This command is used to get a credit from an issuer or an endorser. When asking 
     <summary> Linux: </summary>
     
 ```
-./komodo-cli -ac_name=MCL marmarareceive senderpk amount currency matures '{"avalcount":"n"}'
+./marmara-cli marmarareceive senderpk amount currency matures '{"avalcount":"n"}'
 ```
 </details>
 <details>
     <summary> Windows: </summary>
     
 ```
-komodo-cli.exe -ac_name=MCL marmarareceive senderpk amount currency matures {\"avalcount\":\"n\"}
+marmara-cli.exe marmarareceive senderpk amount currency matures {\"avalcount\":\"n\"}
 ```
 </details>
 
@@ -58,7 +58,7 @@ This marmarareceive call generates a hex code. This HEXCODE needs to be verified
     <summary> Linux: </summary>
     
 ```
-./komodo-cli -ac_name=MCL sendrawtransaction HEXCODE
+./marmara-cli sendrawtransaction HEXCODE
 ```
 </details>
 
@@ -66,7 +66,7 @@ This marmarareceive call generates a hex code. This HEXCODE needs to be verified
     <summary> Windows: </summary>
     
 ```
-komodo-cli.exe -ac_name=MCL sendrawtransaction HEXCODE
+marmara-cli.exe sendrawtransaction HEXCODE
 ```
 </details>
 
@@ -78,7 +78,7 @@ Once this command is executed, a transaction id named ```txid``` gets generated.
     <summary> Linux: </summary>
     
 ```
-./komodo-cli -ac_name=MCL marmarareceivelist pubkey maxage
+./marmara-cli marmarareceivelist pubkey maxage
 ```
 </details>
 
@@ -86,7 +86,7 @@ Once this command is executed, a transaction id named ```txid``` gets generated.
     <summary> Windows: </summary>
     
 ```
-komodo-cli.exe -ac_name=MCL marmarareceivelist pubkey maxage
+marmara-cli.exe marmarareceivelist pubkey maxage
 ```
 </details>
 
@@ -101,14 +101,14 @@ This command is only used by issuer, the first node to create/issue a credit. By
     <summary> Linux: </summary>
     
 ```
-./komodo-cli -ac_name=MCL marmaraissue receiverpk '{"avalcount":"n", "autosettlement":"true"|"false", "autoinsurance":"true"|"false", "disputeexpires":"offset", "EscrowOn":"true"|"false", "BlockageAmount":"amount" }' requesttxid
+./marmara-cli marmaraissue receiverpk '{"avalcount":"n", "autosettlement":"true"|"false", "autoinsurance":"true"|"false", "disputeexpires":"offset", "EscrowOn":"true"|"false", "BlockageAmount":"amount" }' requesttxid
 ```
 </details>
 <details>
     <summary> Windows: </summary>
     
 ```
-komodo-cli.exe -ac_name=MCL marmaraissue receiverpk "{\"avalcount\":\"n\", \"autosettlement\":\"true"|"false\", \"autoinsurance\":\"true"|"false\", \"disputeexpires\":\"offset\", \"EscrowOn\":\"true"|"false\", \"BlockageAmount\":\"amount\"}" requesttxid
+marmara-cli.exe marmaraissue receiverpk "{\"avalcount\":\"n\", \"autosettlement\":\"true"|"false\", \"autoinsurance\":\"true"|"false\", \"disputeexpires\":\"offset\", \"EscrowOn\":\"true"|"false\", \"BlockageAmount\":\"amount\"}" requesttxid
 ```
 </details>
 
@@ -133,14 +133,14 @@ A typical example of a ```marmaraissue``` command to complete the credit loop by
     <summary> Linux: </summary>
     
 ```
-./komodo-cli -ac_name=MCL marmaraissue receiverpk '{"avalcount":"0", "autosettlement":"true", "autoinsurance":"true", "disputeexpires":"0", "EscrowOn":"false", "BlockageAmount":"0" }' requesttxid
+./marmara-cli marmaraissue receiverpk '{"avalcount":"0", "autosettlement":"true", "autoinsurance":"true", "disputeexpires":"0", "EscrowOn":"false", "BlockageAmount":"0" }' requesttxid
 ```
 </details>
 <details>
     <summary> Windows: </summary>
     
 ```
-komodo-cli.exe -ac_name=MCL marmaraissue receiverpk "{\"avalcount\":\"0\" \"autosettlement\":\"true\" \"autoinsurance\":\"true\" \"disputeexpires\":\"offset\" \"EscrowOn\":\"false\" \"BlockageAmount\":\"0\"}" requesttxid
+marmara-cli.exe marmaraissue receiverpk "{\"avalcount\":\"0\" \"autosettlement\":\"true\" \"autoinsurance\":\"true\" \"disputeexpires\":\"offset\" \"EscrowOn\":\"false\" \"BlockageAmount\":\"0\"}" requesttxid
 ```
 </details>
 
@@ -149,14 +149,14 @@ This ```marmaraissue``` command in turn returns a hex code response, and now the
     <summary> Linux: </summary>
     
 ```
-./komodo-cli -ac_name=MCL sendrawtransaction HEXCODE
+./marmara-cli sendrawtransaction HEXCODE
 ```
 </details>
 <details>
     <summary> Windows: </summary>
     
 ```
-komodo-cli.exe -ac_name=MCL sendrawtransaction HEXCODE
+marmara-cli.exe sendrawtransaction HEXCODE
 ```
 </details>
 
@@ -168,14 +168,14 @@ To display the credit loop between the issuer and the holder, the following ```m
     <summary> Linux: </summary>
     
 ```
-./komodo-cli -ac_name=MCL marmaracreditloop txid
+./marmara-cli marmaracreditloop txid
 ```
 </details>
 <details>
     <summary> Windows: </summary>
     
 ```
-komodo-cli.exe -ac_name=MCL marmaracreditloop txid
+marmara-cli.exe marmaracreditloop txid
 ```
 </details>
 
@@ -191,14 +191,14 @@ For this purpose, the new holder makes a ```marmarareceive``` request to the end
     <summary> Linux: </summary>
     
 ```
-./komodo-cli -ac_name=MCL marmarareceive senderpk batontxid '{"avalcount":"n"}'
+./marmara-cli marmarareceive senderpk batontxid '{"avalcount":"n"}'
 ```
 </details>
 <details>
     <summary> Windows: </summary>
     
 ```
-komodo-cli.exe -ac_name=MCL marmarareceive senderpk batontxid {\"avalcount\":\"n\"}
+marmara-cli.exe marmarareceive senderpk batontxid {\"avalcount\":\"n\"}
 ```
 </details>
 
@@ -211,14 +211,14 @@ This marmarareceive call generates a hex code. This HEXCODE needs to be verified
     <summary> Linux: </summary>
     
 ```
-./komodo-cli -ac_name=MCL sendrawtransaction HEXCODE
+./marmara-cli sendrawtransaction HEXCODE
 ```
 </details>
 <details>
     <summary> Windows: </summary>
     
 ```
-komodo-cli.exe -ac_name=MCL sendrawtransaction HEXCODE
+marmara-cli.exe sendrawtransaction HEXCODE
 ```
 </details>
 
@@ -229,14 +229,14 @@ Then, the endorser executes the following ```marmaratransfer```command to get th
     <summary> Linux: </summary>
     
 ```
-./komodo-cli -ac_name=MCL marmaratransfer receiverpk '{"avalcount":"n"}' requesttxid
+./marmara-cli marmaratransfer receiverpk '{"avalcount":"n"}' requesttxid
 ```
 </details>
 <details>
     <summary> Windows: </summary>
     
 ```
-komodo-cli.exe -ac_name=MCL marmaratransfer receiverpk {\"avalcount\":\"n\"} requesttxid
+marmara-cli.exe marmaratransfer receiverpk {\"avalcount\":\"n\"} requesttxid
 ```
 </details>
 
@@ -259,14 +259,14 @@ This command returns the open and closed loops which can be constrainted by sett
     <summary> Linux: </summary>
     
 ```
-./komodo-cli -ac_name=MCL marmaraholderloops firstheight lastheight minamount maxamount pubkey
+./marmara-cli marmaraholderloops firstheight lastheight minamount maxamount pubkey
 ```
 </details>
 <details>
     <summary> Windows: </summary>
     
 ```
-komodo-cli.exe -ac_name=MCL marmaraholderloops firstheight lastheight minamount maxamount pubkey
+marmara-cli.exe marmaraholderloops firstheight lastheight minamount maxamount pubkey
 ```
 </details>
 
