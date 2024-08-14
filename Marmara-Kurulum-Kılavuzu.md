@@ -28,10 +28,16 @@ unzip MCL-linux.zip
 sudo chmod +x marmarad marmara-cli fetch-params.sh
 ./fetch-params.sh
 ```
-Terminalden komodod ve komodo-cli dosyalarının bulunduğu dizine gidip Marmara Zincirini başlatın:
+Terminalden marmarad ve marmara-cli dosyalarının bulunduğu dizine gidip Marmara Zincirini başlatın:
 ```
 ./marmarad
 ```
+Blokları çekmeye başlamaz ise aşağıdaki komut ile zincirin diğer nodlara bağlanmasını sağlayınız:
+
+```
+./marmara-cli addnode "explorer.marmara.io" "onetry"
+```
+
 Zinciri durdurmak için ilgili dizinde aşağıdaki komutu terminale yazınız:
 ```
 ./marmara-cli stop
