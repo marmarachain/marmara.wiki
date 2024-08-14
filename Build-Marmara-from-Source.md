@@ -9,7 +9,7 @@ The marmara-cli software application allows a developer to execute API calls to 
 
 #### Both are Installed Automatically
 
-Both of these software applications are installed in the ```~/komodo/src/``` directory as a part of any of the following installation procedures.
+Both of these software applications are installed in the ```~/marmara/src/``` directory as a part of any of the following installation procedures.
 
 ## Building Marmara Credit Loops Smart Chain From Source
 
