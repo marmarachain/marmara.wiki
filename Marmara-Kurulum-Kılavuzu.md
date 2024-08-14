@@ -24,21 +24,21 @@ Burada verilen [linkten](https://github.com/marmarachain/marmara/releases) Marma
 ```
 sudo apt install unzip
 unzip MCL-linux.zip
-sudo chmod +x komodod komodo-cli fetch-params.sh
+sudo chmod +x marmarad marmara-cli fetch-params.sh
 ./fetch-params.sh
 ```
 Terminalden komodod ve komodo-cli dosyalarının bulunduğu dizine gidip Marmara Zincirini başlatın:
 ```
-./komodod -ac_name=MCL -ac_supply=2000000 -ac_cc=2 -addnode=5.189.149.242 -addnode=161.97.146.150 -addnode=149.202.158.145 -addressindex=1 -spentindex=1 -ac_marmara=1 -ac_staked=75 -ac_reward=3000000000
+./marmarad
 ```
 Zinciri durdurmak için ilgili dizinde aşağıdaki komutu terminale yazınız:
 ```
-./komodo-cli -ac_name=MCL stop
+./marmara-cli stop
 ```
 
 ### Windows
 
-[Releases](https://github.com/marmarachain/marmara/releases) sayfasında Assets altında yer alan MCL zip dosyasını Windows bilgisayarınıza indirip, zip dosyayı çıkarıp, içinde yer alan komodod.exe ve komodo-cli.exe ve diğer **bütün** dosyaları masaüstünde veya dilediğiniz yerde ```MCL``` isminde klasör oluşturup içine taşıyınız. 
+[Releases](https://github.com/marmarachain/marmara/releases) sayfasında Assets altında yer alan MCL zip dosyasını Windows bilgisayarınıza indirip, zip dosyayı çıkarıp, içinde yer alan marmarad.exe ve marmara-cli.exe ve diğer **bütün** dosyaları masaüstünde veya dilediğiniz yerde ```MCL``` isminde klasör oluşturup içine taşıyınız. 
 
 Burada yer alan kurulum yönergelerinde masaüstünde oluşturulan MCL dizini kullanılmaktadır.
 
@@ -101,7 +101,7 @@ Tamamlandığında, Marmara Kredi Döngüleri blokzinirini kurmak için aşağı
 #### Marmara Kredi Döngüleri Reposunun Klonlanması
 ```	
 cd ~
-git clone https://github.com/marmarachain/marmara komodo --branch master --single-branch
+git clone https://github.com/marmarachain/marmara marmara --branch master --single-branch
 ```
 >8 GB RAM veya üstüne sahipseniz aşağıdaki adımları atlayarak **__Zcash Parametrelerinin Çekilmesi__** adımına geçiniz.
 
@@ -122,7 +122,7 @@ sudo swapon /swapfile
 ```
 #### Zcash Parametrelerinin Çekilmesi
 ```
-cd komodo
+cd marmara
 ./zcutil/fetch-params.sh
 ./zcutil/build.sh -j$(nproc)
 ```
