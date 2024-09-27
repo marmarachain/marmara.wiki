@@ -194,7 +194,7 @@ Relaunch your daemon using the required parameters, and make sure to include you
     <summary> Linux: </summary>
     
 ```	
-./marmarad &
+./marmarad -pubkey=PLEASE-WRITE-YOUR-PUBKEY &
 ```
 </details>
 
@@ -202,7 +202,7 @@ Relaunch your daemon using the required parameters, and make sure to include you
     <summary> Windows: </summary>
     
 ```	
-marmarad.exe &
+marmarad.exe -pubkey=PLEASE-WRITE-YOUR-PUBKEY &
 ```
 </details>
 
